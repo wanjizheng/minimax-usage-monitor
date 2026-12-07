@@ -1,0 +1,246 @@
+{
+  "name": "minimax-usage-monitor",
+  "displayName": "MiniMax Usage Monitor",
+  "description": "Shows your MiniMax M Plan / Token Plan quota (5-hour & weekly) and PAYG balance in the status bar, with a usage dashboard. Third-party, not affiliated with MiniMax.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wanjizheng/minimax-usage-monitor.git"
+  },
+  "homepage": "https://github.com/wanjizheng/minimax-usage-monitor#readme",
+  "bugs": {
+    "url": "https://github.com/wanjizheng/minimax-usage-monitor/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "minimax",
+    "usage",
+    "quota",
+    "token plan",
+    "m plan",
+    "status bar"
+  ],
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "minimaxUsage.showDashboard",
+        "title": "%cmd.showDashboard%",
+        "category": "MiniMax"
+      },
+      {
+        "command": "minimaxUsage.refresh",
+        "title": "%cmd.refresh%",
+        "category": "MiniMax",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "minimaxUsage.setApiKey",
+        "title": "%cmd.setApiKey%",
+        "category": "MiniMax",
+        "icon": "$(key)"
+      },
+      {
+        "command": "minimaxUsage.clearApiKey",
+        "title": "%cmd.clearApiKey%",
+        "category": "MiniMax",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "minimaxUsage.detectApiKey",
+        "title": "%cmd.detectApiKey%",
+        "category": "MiniMax"
+      },
+      {
+        "command": "minimaxUsage.openConsole",
+        "title": "%cmd.openConsole%",
+        "category": "MiniMax",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "minimaxUsage.exportHistory",
+        "title": "%cmd.exportHistory%",
+        "category": "MiniMax"
+      },
+      {
+        "command": "minimaxUsage.clearHistory",
+        "title": "%cmd.clearHistory%",
+        "category": "MiniMax"
+      },
+      {
+        "command": "minimaxUsage.showLogs",
+        "title": "%cmd.showLogs%",
+        "category": "MiniMax"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "minimaxUsage.clearApiKey",
+          "when": "minimaxUsage.hasKey"
+        },
+        {
+          "command": "minimaxUsage.exportHistory",
+          "when": "minimaxUsage.hasKey"
+        },
+        {
+          "command": "minimaxUsage.clearHistory",
+          "when": "minimaxUsage.hasKey"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MiniMax Usage",
+      "properties": {
+        "minimaxUsage.region": {
+          "type": "string",
+          "enum": [
+            "global",
+            "cn"
+          ],
+          "enumDescriptions": [
+            "%cfg.region.global%",
+            "%cfg.region.cn%"
+          ],
+          "default": "global",
+          "description": "%cfg.region%"
+        },
+        "minimaxUsage.refreshIntervalMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 120,
+          "description": "%cfg.refreshIntervalMinutes%"
+        },
+        "minimaxUsage.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "%cfg.apiKey%"
+        },
+        "minimaxUsage.apiKeyEnvVar": {
+          "type": "string",
+          "default": "MINIMAX_API_KEY",
+          "description": "%cfg.apiKeyEnvVar%"
+        },
+        "minimaxUsage.countSemantics": {
+          "type": "string",
+          "enum": [
+            "remaining",
+            "used"
+          ],
+          "enumDescriptions": [
+            "%cfg.countSemantics.remaining%",
+            "%cfg.countSemantics.used%"
+          ],
+          "default": "remaining",
+          "description": "%cfg.countSemantics%"
+        },
+        "minimaxUsage.statusBar.display": {
+          "type": "string",
+          "enum": [
+            "remaining",
+            "used"
+          ],
+          "enumDescriptions": [
+            "%cfg.statusBar.display.remaining%",
+            "%cfg.statusBar.display.used%"
+          ],
+          "default": "remaining",
+          "description": "%cfg.statusBar.display%"
+        },
+        "minimaxUsage.statusBar.layout": {
+          "type": "string",
+          "enum": [
+            "detailed",
+            "compact",
+            "minimal"
+          ],
+          "enumDescriptions": [
+            "%cfg.statusBar.layout.detailed%",
+            "%cfg.statusBar.layout.compact%",
+            "%cfg.statusBar.layout.minimal%"
+          ],
+          "default": "detailed",
+          "description": "%cfg.statusBar.layout%"
+        },
+        "minimaxUsage.statusBar.showResetCountdown": {
+          "type": "boolean",
+          "default": false,
+          "description": "%cfg.statusBar.showResetCountdown%"
+        },
+        "minimaxUsage.statusBar.showBalance": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.statusBar.showBalance%"
+        },
+        "minimaxUsage.thresholds.warning": {
+          "type": "number",
+          "default": 25,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "%cfg.thresholds.warning%"
+        },
+        "minimaxUsage.thresholds.critical": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "%cfg.thresholds.critical%"
+        },
+        "minimaxUsage.alerts.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.alerts.enabled%"
+        },
+        "minimaxUsage.history.retentionDays": {
+          "type": "number",
+          "default": 7,
+          "minimum": 1,
+          "maximum": 90,
+          "description": "%cfg.history.retentionDays%"
+        },
+        "minimaxUsage.proxy": {
+          "type": "string",
+          "default": "",
+          "description": "%cfg.proxy%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "tsc -p ./ --noEmit",
+    "bundle": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "test": "tsc -p ./ && node --test out/test/",
+    "package": "node esbuild.mjs --production && npx --yes @vscode/vsce package --no-dependencies",
+    "vscode:prepublish": "node esbuild.mjs --production"
+  },
+  "dependencies": {
+    "https-proxy-agent": "^7.0.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}
