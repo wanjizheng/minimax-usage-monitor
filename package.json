@@ -1,8 +1,8 @@
 {
   "name": "minimax-usage-monitor",
   "displayName": "MiniMax Plan Quota",
-  "description": "Shows your MiniMax M Plan / Token Plan quota (5-hour & weekly) and PAYG balance in the status bar, with a usage dashboard. Third-party, not affiliated with MiniMax.",
-  "version": "0.1.0",
+  "description": "Shows your MiniMax M Plan / Token Plan quota (5-hour and weekly) and pay-as-you-go balance in the VS Code status bar, with a usage dashboard. For the MiniMax international platform (api.minimax.io). Third-party, not affiliated with MiniMax.",
+  "version": "0.1.1",
   "publisher": "wanjizheng",
   "license": "MIT",
   "repository": {

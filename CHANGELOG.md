@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- README and Marketplace description are now in English and state that the extension targets the MiniMax international platform (`api.minimax.io`).
+
 ## 0.1.0
 
 - Status bar entry showing the 5-hour and 7-day quota windows, with a hover tooltip, reset countdowns and a projected exhaustion time.
